@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Режим — личный трекер</title>
+<style>:root{font-family:"Segoe UI",system-ui,sans-serif;color:#151515;background:#f4f4f2;line-height:1.45;--paper:#fff;--muted:#646464;--line:#e4e4e0;--ink:#111}*{box-sizing:border-box}body{margin:0}html{scroll-behavior:smooth}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,.upload{cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,.photo-controls:focus-within{outline:2px solid #5271ab;outline-offset:3px}.wrap{width:min(1184px,calc(100% - 72px));margin:auto}.top{background:#fff;border-bottom:1px solid var(--line)}.nav{height:69px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.11em;font-size:15px}.mark{display:grid;place-items:center;border-radius:8px;background:#111;color:#fff;width:33px;height:33px;font-size:22px;letter-spacing:0}.nav nav{display:flex;gap:28px;color:#494949;font-size:.9rem}.nav nav a:hover{text-decoration:underline}.total{display:flex;gap:6px;align-items:center;border:1px solid #dfdfdc;border-radius:30px;padding:7px 12px;font-size:.85rem;white-space:nowrap}.total>span:first-child{font-size:1.05rem}.hero{min-height:404px;background:#131313;color:white;position:relative;isolation:isolate;overflow:hidden;margin-top:31px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-radius:22px}.hero-copy{position:relative;z-index:1;padding:38px 0 42px 44px}.clock{display:flex;align-items:center;gap:12px;color:#c6c6c6;font-size:.88rem}.clock span+span{padding-left:12px;border-left:1px solid #555;font-variant-numeric:tabular-nums}.hero h1{font-size:clamp(3.25rem,6.4vw,6rem);line-height:.96;letter-spacing:-.073em;margin:26px 0 20px;font-weight:800}.hero h1 span{color:#aaa}.hero p{font-size:1.05rem;min-height:3em;margin:0 0 18px;color:#d8d8d8;max-width:350px}.hero-link{display:inline-block;background:#fff;color:#111;border-radius:9px;padding:11px 17px;font-weight:700;font-size:.9rem}.hero-link:hover,.primary:hover{filter:brightness(.87)}.hero-art{position:relative;background:#232323;min-width:0;display:grid;place-items:center;overflow:hidden}.hero-art:after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(90deg,#131313 1%,transparent 20%),linear-gradient(0deg,#111a,transparent 31%)}.dial{width:min(89%,355px);aspect-ratio:1;border:1px solid #595959;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#363636,#202020)}.dial:before,.dial:after{content:"";position:absolute;border:1px solid #555;border-radius:50%;inset:10%}.dial:after{inset:21%}.dial-lines{position:absolute;inset:3%;border-radius:50%;background:repeating-conic-gradient(from 0deg,#8a8a8a 0deg 1deg,transparent 1deg 6deg);mask:radial-gradient(transparent 64%,#000 65%,#000 68%,transparent 69%)}.dial b{font-size:clamp(5rem,14vw,10rem);font-weight:800;line-height:1;opacity:.8}.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 39%;filter:grayscale(1);}.photo-controls{display:flex;align-items:center;gap:12px;position:absolute;right:17px;bottom:17px;z-index:1;color:#fff;font-size:.84rem}.photo-controls span{border-radius:7px;background:#111b;padding:7px 9px}.upload{padding:7px 12px;border-radius:7px;background:#fff;color:#111;font-weight:700}.photo-controls input{position:absolute;width:1px;height:1px;clip-path:inset(100%)}.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:15px 0 26px}.tracks a{background:#fff;border:1px solid var(--line);border-radius:13px;display:flex;align-items:center;gap:12px;padding:13px 15px}.tracks a:hover{border-color:#888}.track-icon{display:grid;place-items:center;width:40px;height:40px;background:#eee;border-radius:9px;font-size:1.15rem;font-weight:700;flex-shrink:0}.tracks b,.tracks small{display:block}.tracks small{color:var(--muted);font-size:.84rem}.main-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:17px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:23px;scroll-margin-top:14px;min-width:0}.side{display:grid;gap:17px;min-width:0}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:17px}.section-head h2{margin:0;font-size:1.75rem;letter-spacing:-.055em;line-height:1.15}.section-head p{margin:5px 0 0;color:var(--muted);font-size:.9rem}.spark{display:grid;place-items:center;border-radius:10px;background:#111;color:#fff;width:36px;height:36px;font-size:1.3rem}.progress-row{display:flex;gap:10px;align-items:center;font-size:.86rem;color:#444;white-space:nowrap;margin-bottom:15px}progress{width:100%;height:8px;border:0;border-radius:8px;overflow:hidden;background:#eaeae8;accent-color:#111}progress::-webkit-progress-bar{background:#eaeae8}progress::-webkit-progress-value{background:#111}progress::-moz-progress-bar{background:#111}.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}button{padding:7px 11px;background:#fff;color:#111;border:1px solid #ddd;border-radius:8px;min-height:36px;font-size:.88rem}button:hover{border-color:#777}button[aria-pressed=true],button.primary{background:#111;color:#fff;border-color:#111}.primary{font-weight:700;margin-top:10px}.tasks,.meals{padding:0;margin:0;list-style:none}.task{display:grid;grid-template-columns:49px 1fr auto;align-items:start;gap:12px;padding:13px 0;border-top:1px solid #eee}.task time{font-size:.85rem;font-weight:650;color:#535353;padding-top:3px}.task label{display:flex;align-items:flex-start;gap:9px;cursor:pointer}.task input{width:18px;height:18px;margin:3px 0 0;flex-shrink:0;accent-color:#111}.task b,.task small{display:block}.task small{font-size:.88rem;color:#5b5b5b;margin-top:3px;overflow-wrap:anywhere}.task b{overflow-wrap:anywhere}.task.done b{text-decoration:line-through;color:#646464}.points{font-size:.82rem;border-radius:6px;background:#efefed;color:#383838;padding:4px 6px;font-weight:750;white-space:nowrap}.coach form,.food form,.date-note form{display:grid;gap:6px}.coach form button,.food form button,.date-note form button{justify-self:start}.coach label,.food label,.date-note label{font-size:.9rem;font-weight:650}textarea,input:not([type=checkbox]):not([type=file]){width:100%;padding:9px 10px;border:1px solid #dcdcd7;border-radius:8px;background:#fafaf9;color:#111;min-width:0}textarea{resize:vertical}.mini{font-size:.85rem}.muted{color:var(--muted)}.notice:empty{display:none}.notice{font-size:.9rem;margin:9px 0 0}.food-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.food-fields input{margin-top:4px}.meals li{display:flex;align-items:center;justify-content:space-between;gap:7px;border-top:1px solid #eee;padding:7px 0;overflow-wrap:anywhere}.meals li:first-child{margin-top:12px}.meals button{padding:3px 10px}.food details{border-top:1px solid var(--line);padding-top:10px}.food summary{cursor:pointer;font-size:.9rem}.food details form{margin-top:8px}.calendar{margin-top:17px}.calendar-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px}.month-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.month-header strong{text-transform:capitalize}.month-header button{min-width:43px;font-size:1.3rem;padding:0 9px}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.days .weekday{font-size:.86rem;color:var(--muted);padding:5px 0}.days button{min-width:0;padding:4px 0;position:relative;min-height:38px}.days button[aria-current=date]{box-shadow:inset 0 0 0 1px #999}.days .has-note:after{content:"";position:absolute;width:4px;height:4px;border-radius:100%;background:currentColor;bottom:3px;left:calc(50% - 2px)}.date-note{border-left:1px solid var(--line);padding-left:24px}.date-note h3{margin:0 0 12px;font-size:1.12rem}.date-note textarea+label{margin-top:5px}footer{display:flex;justify-content:space-between;gap:9px;font-size:.85rem;color:var(--muted);padding:26px 0 30px}footer b{color:#111;letter-spacing:.1em}
+@media(max-width:900px){.wrap{width:calc(100% - 38px)}.hero-copy{padding-left:28px}.hero{min-height:361px}.main-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.panel{padding:17px}.nav nav{gap:15px}}
+@media(max-width:680px){.wrap{width:calc(100% - 24px)}.nav{height:auto;min-height:58px;display:grid;grid-template-columns:1fr auto;row-gap:0;padding:9px 0}.nav nav{grid-row:2;grid-column:1/-1;justify-content:space-between;margin-top:6px}.total{grid-column:2;grid-row:1}.hero{margin-top:13px;border-radius:15px;grid-template-columns:1fr}.hero-copy{padding:21px 17px 17px}.hero h1{margin:16px 0 12px;font-size:clamp(2.85rem,10vw,4.3rem)}.hero p{min-height:0;margin-bottom:12px}.hero-art{min-height:190px}.dial{width:158px}.hero-art:after{background:linear-gradient(0deg,#111b,transparent 40%)}.hero-art img{object-position:center 38%}.photo-controls{bottom:10px;right:10px}.tracks{gap:6px;margin:9px 0 14px}.tracks a{padding:7px 5px;gap:5px}.tracks b{font-size:.85rem}.tracks small{font-size:.79rem}.track-icon{width:25px;height:30px;font-size:.91rem}.main-grid,.calendar-grid{grid-template-columns:1fr;gap:12px}.side{gap:12px}.date-note{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}.task{grid-template-columns:42px minmax(0,1fr) auto;gap:6px}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="#home"><span class="mark" aria-hidden="true">◒</span> РЕЖИМ</a>
+<nav aria-label="Разделы"><a href="#plan">План</a><a href="#coach">Gemini</a><a href="#calendar">Календарь</a></nav>
+<div class="total"><span aria-hidden="true">✦</span> <strong id="total">0</strong> <span>баллов</span></div>
+</div></header>
+<main class="wrap" id="home">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <div class="clock"><span id="today-label"></span><span id="clock"></span></div>
+    <h1 id="hero-title">Каждый день<br>считается<span>.</span></h1>
+    <p id="quote"></p>
+    <a class="hero-link" href="#plan">Открыть план</a>
+  </div>
+  <div class="hero-art" id="hero-art">
+    <div class="dial" aria-hidden="true"><div class="dial-lines"></div><b>Р</b></div>
+    <img id="photo" alt="Фото для мотивации" hidden>
+    <div class="photo-controls"><span id="photo-count">Смена каждый час</span><label class="upload" for="photos">Фото</label><input id="photos" type="file" accept="image/*,.json" multiple></div>
+  </div>
+</section>
+<section class="tracks" aria-label="Направления">
+  <a href="#plan" data-track="body"><span class="track-icon" aria-hidden="true">◭</span><span><b>Сила</b><small id="count-body">0 из 0</small></span></a>
+  <a href="#plan" data-track="german"><span class="track-icon" aria-hidden="true">Aa</span><span><b>Немецкий</b><small id="count-german">0 из 0</small></span></a>
+  <a href="#plan" data-track="izbor"><span class="track-icon" aria-hidden="true">▦</span><span><b>IZBOR</b><small id="count-izbor">0 из 0</small></span></a>
+</section>
+<div class="main-grid">
+<section id="plan" class="panel">
+  <div class="section-head"><div><h2>План дня</h2><p id="plan-date"></p></div><button id="today-btn" type="button">Сегодня</button></div>
+  <div class="progress-row"><progress id="day-progress" value="0" max="1" aria-label="Выполнено за день"></progress><span id="day-score"></span></div>
+  <div id="filters" class="pills" aria-label="Фильтр задач"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="body" aria-pressed="false">Сила</button><button data-filter="german" aria-pressed="false">Немецкий</button><button data-filter="izbor" aria-pressed="false">IZBOR</button></div>
+  <ul id="tasks" class="tasks"></ul>
+</section>
+<aside class="side">
+  <section id="coach" class="panel coach">
+    <div class="section-head"><div><h2>Gemini</h2><p>Немецкий, питание и IZBOR</p></div><span class="spark" aria-hidden="true">✦</span></div>
+    <div id="prompts" class="pills"><button type="button" data-prompt="food">Что ещё съесть?</button><button type="button" data-prompt="de">Практика немецкого</button><button type="button" data-prompt="work">Помощь с IZBOR</button></div>
+    <form id="coach-form">
+      <label for="message">Запрос</label><textarea id="message" rows="5" maxlength="3000" required placeholder="Например, помоги скорректировать план на сегодня"></textarea>
+      <button class="primary" type="submit">Скопировать и открыть Gemini</button>
+    </form>
+    <p class="muted mini">Запрос скопируется. Вставь его в своём чате Gemini для ответа.</p>
+    <p id="coach-status" class="notice" role="status"></p>
+  </section>
+  <section id="food" class="panel food">
+    <div class="section-head"><div><h2>Дневник еды</h2><p id="food-date"></p></div></div>
+    <form id="food-form">
+      <label for="food-name">Что и сколько съел</label><input id="food-name" required maxlength="100" placeholder="Например, рис и курица, 350 г">
+      <div class="food-fields"><label>Ккал <input id="food-kcal" inputmode="numeric" type="number" min="0" max="10000" placeholder="По желанию"></label><label>Белок, г <input id="food-protein" inputmode="decimal" type="number" min="0" max="500" step="0.1" placeholder="По желанию"></label></div>
+      <button class="primary" type="submit">Добавить приём пищи</button>
+    </form>
+    <ul id="meals" class="meals"></ul>
+    <p id="meal-summary" class="muted mini"></p>
+    <details><summary>Мой ориентир на день</summary><form id="targets-form">
+      <div class="food-fields"><label>Ккал <input id="target-kcal" type="number" min="1" max="10000" inputmode="numeric" placeholder="Из своего плана"></label><label>Белок, г <input id="target-protein" type="number" min="1" max="500" inputmode="numeric" placeholder="Из своего плана"></label></div>
+      <button type="submit">Сохранить ориентир</button></form></details>
+  </section>
+</aside>
+</div>
+<section id="calendar" class="panel calendar">
+  <div class="section-head"><div><h2>Календарь</h2><p>Выбери дату, чтобы увидеть план и записать цель.</p></div></div>
+  <div class="calendar-grid">
+    <div class="month">
+      <div class="month-header"><button type="button" id="prev" aria-label="Предыдущий месяц">‹</button><strong id="month-label"></strong><button type="button" id="next" aria-label="Следующий месяц">›</button></div>
+      <div class="days" id="days"></div>
+      <p class="muted mini">Точка рядом с числом означает, что у даты есть запись.</p>
+    </div>
+    <div class="date-note"><h3 id="note-date"></h3><form id="note-form">
+      <label for="reason">Почему эта дата важна?</label><textarea id="reason" maxlength="500" rows="2" placeholder="Например, день проверки IZBOR на телефоне"></textarea>
+      <label for="goal">Какая цель?</label><textarea id="goal" maxlength="500" rows="2" placeholder="Какой результат хочешь увидеть?"></textarea>
+      <label for="custom">Мои задания на этот день</label><textarea id="custom" maxlength="1500" rows="3" placeholder="По одному заданию на строку. Время можно указать в начале."></textarea>
+      <button class="primary" type="submit">Сохранить дату и цель</button> <span class="muted mini" id="saved" role="status"></span>
+    </form></div>
+  </div>
+</section>
+<p id="photo-status" class="notice" role="status"></p>
+<footer><b>РЕЖИМ</b><span>Прогресс и фото хранятся в этом браузере · Ташкент</span></footer>
+</main>
+<script>const categories={body:'Сила',german:'Немецкий',izbor:'IZBOR',personal:'Моё задание'};
+const quotes=[
+'Сделай одно маленькое дело, которое приблизит тебя к цели.',
+'Регулярность важнее идеального дня.',
+'Начни с задачи, которую давно откладываешь.',
+'Пусть сегодня останется один результат, которым ты доволен.',
+'Устал? Сократи задачу до десяти минут и начни.',
+'Повтори вчерашнее. Добавь один новый шаг.',
+'Тебе достаточно сделать следующий шаг.',
+'Отмечай выполненное. Маленькие шаги легко забыть.',
+'Отдых тоже помогает держать темп.',
+'Одна законченная задача стоит целого списка идей.',
+'Выбери сегодня то, к чему захочешь вернуться завтра.',
+'Открой план и начни с ближайшего пункта.'
+];
+const germanWeeks=[
+['Определи стартовый уровень','Запиши минуту речи о себе; выпиши пять слов, которых не хватило.','Поздоровайся и представься','Выучи 6 фраз с ich bin, ich heiße, ich komme aus. Скажи их вслух без подсказки.','Числа и возраст','Послушай числа от 1 до 30; продиктуй пять случайных чисел.','Вопросы о себе','Составь 5 вопросов с wie, wo, woher. Ответь на каждый.','Личные местоимения и sein','Проспрягай sein; напиши 6 коротких фраз.','Аудирование A1','Прослушай короткий эпизод Nicos Weg дважды. Запиши 3 услышанные фразы.','Проверка недели','Запиши новую минуту речи о себе и сравни с понедельником.'],
+['Существительные с артиклем','Запиши 8 предметов вокруг себя с der, die, das; повтори вслух.','Распорядок дня','Напиши 6 фраз с aufstehen, lernen, arbeiten и essen.','Время','Назови время начала пяти дел: Ich lerne um … Uhr.','Порядок слов','Составь 5 фраз с heute или morgen на первом месте.','Магазин','Разыграй диалог: цена, количество и оплата.','Mein Tag','Расскажи про день 90 секунд; выпиши 3 места, где остановился.','Проверка недели','Закрой карточки. Вспомни 10 слов и напиши 4 фразы про день.'],
+['Еда и напитки','Выучи 8 названий с артиклями; составь меню из 3 блюд.','Заказ в кафе','Разыграй диалог с Ich möchte и Was kostet …?','Модальные глаголы','Напиши 6 фраз с können, wollen и müssen.','Маршруты','Опиши дорогу из трёх шагов, используя geradeaus, links, rechts.','Короткое сообщение','Напиши 40–60 слов о встрече. Добавь время и место.','Аудирование A1','Послушай урок дважды; перескажи тему и 3 детали.','Проверка недели','Разыграй два диалога без шпаргалки: кафе и дорога.'],
+['Планы на завтра','Напиши и произнеси 6 фраз с morgen; проверь позицию глагола.','Встреча','Согласуй место, время и запасной вариант в диалоге на 6 реплик.','Школьные или рабочие дела','Назови 5 привычных дел и скажи, как часто ты их делаешь.','Текст A1','Прочитай объявление; выпиши время, место, цену и контакт.','Устная практика','Запиши двухминутный рассказ о себе и своём распорядке.','Мини-тест A1','Сделай по одному заданию на чтение и аудирование. Запиши ошибки.','Итоги и следующий цикл','Сравни записи первой и четвёртой недели. Выбери 3 темы для повторения.']
+];
+const izborWeeks=[
+['Собери список блокеров запуска','Раздели покупательское приложение, приложение продавца и сайты. Выпиши по одному проверяемому условию готовности.','Проверь путь покупателя','Проверь поиск RU/UZ, карточку, карту и переход к магазину. Сохрани найденные ошибки.','Проверь путь продавца','Пройди вход, создание магазина и добавление товара в тестовом аккаунте. Запиши, где застрял.','Сверь готовность Google Play','Открой Play Console и запиши статус проверки аккаунта и обязательные шаги для публикации.','Сверь документы и контакты','Проверь наличие политики, способа удаления аккаунта и контакта поддержки для обоих приложений.','Прогони Android на телефоне','Поставь подписанную сборку, проверь вход, карту и поиск. Зафиксируй модель, сборку и результат.','Подведи итоги недели','Отбери три ошибки, которые мешают первому продавцу или покупателю.'],
+['Разбери главный блокер','Воспроизведи его и сформулируй критерий исправления одной строкой.','Доведи одно исправление','Исправь главный блокер или подготовь точное описание для исполнителя.','Проверь исправление повторно','Проверь основной сценарий и соседний. Приложи номер сборки к результату.','Проверь каталог продавца','Создай и обнови тестовый товар; убедись, что покупатель видит корректную карточку.','Подготовь список магазинов','Найди три подходящих магазина. Запиши контакт, категорию и причину выбора.','Подготовь приглашение в пилот','Сформулируй, как продавец добавит товары и как даст обратную связь.','Обнови статус готовности','Сверь ошибки, Console, документы и сборки. Выбери два шага на следующую неделю.'],
+['Подготовь сценарий пилота','Опиши путь магазина от входа до публикации пяти товаров.','Согласуй первое тестирование','Назначь проверку с магазином, если он готов. Иначе прогони сценарий с тестовым аккаунтом.','Прогони каталог с телефона','Проверь, что магазины, часы, цены и наличие отображаются правильно в тестовом наборе.','Разбери обратную связь','Разложи замечания по шагам сценария. Выбери одну правку, которая сэкономит продавцу время.','Проверь страницу приложения','Сверь названия, описания, скриншоты и контакты двух приложений.','Проверь поддержку','Пройди тестовое обращение от отправки до ответа. Отметь, кто отвечает.','Подведи итоги пилота','Запиши, что удалось выполнить и что ещё мешает первому запуску.'],
+['Собери чек-лист релиза','Назначь ответственного и свидетельство проверки для каждого пункта.','Подготовь кандидат релиза','Запиши версии сборок, изменения и список проверок.','Проверь релизный кандидат','На телефоне проверь холодный запуск, авторизацию, поиск, карту и путь продавца.','Сверь магазины и готовность','Проверь тестовый каталог, контакты поддержки и статус Play Console.','Прими решение по запуску','Если все условия выполнены, подготовь выпуск к отдельному утверждению. Иначе назначь следующий срок проверки.','Подготовь первые 24 часа','Запиши, где проверять ошибки, обращения и новые магазины после запуска.','Зафиксируй статус проекта','Отметь фактическую доступность по каналам и выбери первый приоритет нового цикла.']
+];
+const workouts=[
+['Тренировка A · ноги и грудь','Разминка 5–8 мин. Присед с гантелью, жим гантелей и тяга к поясу: начни с 2 подходов по 8–12 повторений.'],
+['Тренировка B · спина и ноги','Разминка 5–8 мин. Румынская тяга с лёгкими гантелями, вертикальная тяга и выпады с опорой: 2 подхода по 8–12.'],
+['Тренировка C · всё тело','Разминка 5–8 мин. Жим ногами, жим гантелей вверх и горизонтальная тяга: 2 подхода по 8–12. Планка: 2 раза по 20–30 секунд.']
+];
+const mealsForDay=[
+'Овсянка с молоком, бананом и йогуртом. На обед рис, курица или нут и овощи. На ужин рыба или фасоль с картофелем.',
+'Яйца, хлеб и фрукт. На обед гречка, индейка или чечевица и салат. На ужин паста с овощами и творогом.',
+'Йогурт, овсянка и фрукты. На обед паста с мясом или нутом. На ужин омлет и хлеб; при голоде добавь фрукт.',
+'Творог и банан или гречка с яйцом. На обед рис с фасолью. На ужин курица или тофу с картофелем и овощами.',
+'Овсянка с йогуртом и фруктом. На обед рис с рыбой или чечевицей. На ужин паста с курицей или нутом.',
+'Омлет и тост. На обед мясо или тофу, овощи и крупа. На ужин картофель, фасоль и салат. Для перекуса подойдёт йогурт.',
+'Йогурт с мюсли. На обед гречка, курица или нут и овощи. На ужин омлет или фасоль с хлебом. Подготовь крупу и белковые продукты на 2 дня.'
+];
+function makePlan(week, day){
+  const german=germanWeeks[week], izbor=izborWeeks[week], workout=workouts[[0,-1,1,-1,2,-1,-1][day]];
+  const session=workout ? [...workout] : ['Восстановление','Пройдись 20–30 минут в удобном темпе. Если устал, выбери лёгкую прогулку и сон по расписанию.'];
+  if(workout && week) session[1]+=week===1?' Если техника уверенная, добавь 1 повтор в каждом подходе.':week===2?' Если все подходы легко дошли до 12, немного увеличь вес.':' Запиши рабочие веса и повторы для следующего цикла.';
+  if(workout) session[1]+=' Оставляй 2–3 повтора в запасе.';
+  return [
+    ['food','08:00','body','Спланируй питание',mealsForDay[day],10],
+    ['german','09:00','german',german[day*2],german[day*2+1]+' Выдели 25 минут.',15],
+    ['izbor','11:00','izbor',izbor[day*2],izbor[day*2+1]+' Выдели 45–60 минут.',25],
+    ['train','18:00','body',...session,workout?25:10],
+    ['review','21:00','german','Повтори немецкий',day===6?'Отметь ошибки недели и выбери слова, которые нужно повторить завтра.':'10 минут: повтори 5 фраз без подсказки и произнеси их вслух.',10]
+  ];
+}
+</script><script>'use strict';
+const $=id=>document.getElementById(id);
+const zone='Asia/Tashkent';
+const dateFormat=(options)=>new Intl.DateTimeFormat('ru-RU',{...options,timeZone:zone});
+const dateLabel=dateFormat({weekday:'long',day:'numeric',month:'long'});
+const clockFormat=dateFormat({hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const DAY=86400000;
+const anchor=Date.UTC(2026,11,14);
+const initial={checks:{},notes:{},meals:{},targets:{},selected:null};
+const storeKey='rezhim.tracker.v1';
+function read(){
+  try{return {...initial,...JSON.parse(localStorage.getItem(storeKey) || '{}')};}
+  catch{return {...initial};}
+}
+let state=read();
+let date=getToday();
+let selected=state.selected || date;
+let shownMonth=selected.slice(0,7);
+let filter='all';
+let activeQuote=-1;
+let activePhoto=-1;
+let photos=[];
+let promptType='';
+function save(){
+  try{localStorage.setItem(storeKey,JSON.stringify(state));return true;}
+  catch{$('photo-status').textContent='Браузер не смог сохранить изменения. Проверь доступ к хранилищу сайта.';return false;}
+}
+function getToday(now=new Date()){
+  return new Date(now.getTime()+5*3600000).toISOString().slice(0,10);
+}
+function asDate(key){return new Date(key+'T00:00:00Z');}
+function keyOf(d){return d.toISOString().slice(0,10);}
+function modulo(n,d){return ((n%d)+d)%d;}
+function dayNumber(key){return Math.round((asDate(key)-anchor)/DAY);}
+function getWeek(key){return modulo(Math.floor(dayNumber(key)/7),4);}
+function getTasks(key){
+  const base=makePlan(getWeek(key),modulo(dayNumber(key),7));
+  const custom=(state.notes[key]?.custom || '').split('\n').map(line=>line.trim()).filter(Boolean);
+  for(const [index,line] of custom.entries()){
+    const timed=line.match(/^([01]\d|2[0-3]):([0-5]\d)\s+(.+)$/);
+    base.push(['personal-'+index+'-'+line,timed?timed[1]+':'+timed[2]:'', 'personal',timed?timed[3]:line,'',10]);
+  }
+  return base.sort((a,b)=>(a[1] || '99:99').localeCompare(b[1] || '99:99'));
+}
+function el(tag,cls,txt){
+  const node=document.createElement(tag);
+  if(cls) node.className=cls;
+  if(txt!==undefined) node.textContent=txt;
+  return node;
+}
+function renderProgress(){
+  const tasks=getTasks(selected), checked=state.checks[selected] || {};
+  const done=tasks.filter(task=>checked[task[0]]);
+  $('day-progress').max=tasks.length || 1;
+  $('day-progress').value=done.length;
+  $('day-score').textContent=done.length+' из '+tasks.length+' · +'+done.reduce((sum,task)=>sum+task[5],0);
+  let total=0;
+  for(const [key, entries] of Object.entries(state.checks)){
+    total+=getTasks(key).reduce((sum,task)=>sum+(entries[task[0]]?task[5]:0),0);
+  }
+  $('total').textContent=total;
+  for(const cat of ['body','german','izbor']){
+    $('count-'+cat).textContent=done.filter(t=>t[2]===cat).length+' из '+tasks.filter(t=>t[2]===cat).length+' выполнено';
+  }
+}
+function renderPlan(){
+  $('plan-date').textContent=dateLabel.format(asDate(selected))+' · Неделя '+(getWeek(selected)+1)+' из 4';
+  document.querySelectorAll('[data-filter]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.filter===filter));
+  const list=$('tasks');
+  list.replaceChildren();
+  for(const [id, time, cat, title, detail, points] of getTasks(selected)){
+    if(filter!=='all' && cat!==filter) continue;
+    const row=el('li','task');
+    const when=el('time',null,time || '—');
+    if(time) when.dateTime=time;
+    const check=el('input');
+    check.type='checkbox';
+    check.checked=Boolean(state.checks[selected]?.[id]);
+    row.classList.toggle('done',check.checked);
+    const info=el('span');
+    info.append(el('b',null,title),el('small',null,detail || categories[cat]));
+    const label=el('label');
+    label.append(check,info);
+    check.addEventListener('change',()=>{
+      state=read();
+      const entries=state.checks[selected] ||= {};
+      if(check.checked) entries[id]=true;
+      else delete entries[id];
+      if(!Object.keys(entries).length) delete state.checks[selected];
+      save();
+      row.classList.toggle('done',check.checked);
+      renderProgress();
+    });
+    row.append(when,label,el('span','points','+'+points));
+    list.append(row);
+  }
+  renderProgress();
+}
+function renderCalendar(){
+  const month=asDate(shownMonth+'-01');
+  const year=month.getUTCFullYear(), index=month.getUTCMonth();
+  $('month-label').textContent=dateFormat({month:'long',year:'numeric'}).format(month);
+  const grid=$('days');
+  grid.replaceChildren(...['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(day=>el('span','weekday',day)));
+  for(let i=0;i<modulo(month.getUTCDay()-1,7);i++) grid.append(el('span'));
+  const count=new Date(Date.UTC(year,index+1,0)).getUTCDate();
+  for(let i=1;i<=count;i++){
+    const key=keyOf(new Date(Date.UTC(year,index,i)));
+    const item=el('button',state.notes[key]?'has-note':'',String(i));
+    item.type='button';
+    item.dataset.date=key;
+    item.setAttribute('aria-label',dateLabel.format(asDate(key))+(state.notes[key]?', есть запись':''));
+    item.setAttribute('aria-pressed',String(key===selected));
+    if(key===date) item.setAttribute('aria-current','date');
+    grid.append(item);
+  }
+}
+function renderNote(){
+  $('note-date').textContent=dateLabel.format(asDate(selected));
+  for(const key of ['reason','goal','custom']) $(key).value=state.notes[selected]?.[key] || '';
+  $('saved').textContent='';
+}
+function choose(key,remember){
+  if(!remember || key!==selected) filter='all';
+  selected=key; shownMonth=key.slice(0,7);
+  if(remember!==null){
+    state=read();state.selected=remember?key:null;save();
+  }
+  renderPlan();renderCalendar();renderNote();renderFood();
+}
+$('days').addEventListener('click',event=>{
+  const key=event.target.closest('[data-date]')?.dataset.date;
+  if(!key)return;
+  choose(key,true);
+  $('days').querySelector('[aria-pressed=true]')?.focus();
+});
+for(const [id,delta] of [['prev',-1],['next',1]]){
+  $(id).addEventListener('click',()=>{
+    const month=asDate(shownMonth+'-01');
+    month.setUTCMonth(month.getUTCMonth()+delta);
+    shownMonth=keyOf(month).slice(0,7);renderCalendar();
+  });
+}
+$('today-btn').addEventListener('click',()=>choose(getToday(),false));
+$('note-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  state=read();
+  const note=Object.fromEntries(['reason','goal','custom'].map(key=>[key,$(key).value.trim()]));
+  const ids=new Set(note.custom.split('\n').map(s=>s.trim()).filter(Boolean).map((line,i)=>'personal-'+i+'-'+line));
+  const entries=state.checks[selected] || {};
+  for(const id of Object.keys(entries)) if(id.startsWith('personal-')&&!ids.has(id)) delete entries[id];
+  if(Object.values(note).some(Boolean)) state.notes[selected]=note;
+  else delete state.notes[selected];
+  state.selected=selected;
+  if(save()) $('saved').textContent='Сохранено';
+  renderCalendar();renderPlan();
+});
+document.querySelectorAll('[data-filter],[data-track]').forEach(item=>item.addEventListener('click',()=>{
+  filter=item.dataset.filter || item.dataset.track;renderPlan();
+}));
+function tick(){
+  const now=new Date(), previous=date;
+  date=getToday(now);
+  $('today-label').textContent=dateLabel.format(now);
+  $('clock').textContent=clockFormat.format(now);
+  const hour=Math.floor((now.getTime()+5*3600000)/3600000);
+  const q=modulo(hour,quotes.length);
+  if(q!==activeQuote){$('quote').textContent=quotes[q];activeQuote=q;}
+  const p=photos.length?modulo(hour,photos.length):-1;
+  if(p!==activePhoto){
+    $('photo').hidden=p<0;
+    if(p>=0) $('photo').src=photos[p];
+    $('photo-count').textContent=p>=0?(p+1)+' / '+photos.length+' · каждый час':'Смена каждый час';
+    activePhoto=p;
+  }
+  if(previous!==date){
+    if(!state.selected)choose(date,null);
+    else renderCalendar();
+  }
+}
+function photoRecord(files){
+  return new Promise((resolve,reject)=>{
+    const opening=indexedDB.open('rezhim-photos',1);
+    opening.onupgradeneeded=()=>opening.result.createObjectStore('settings');
+    opening.onerror=()=>reject(opening.error);
+    opening.onsuccess=()=>{
+      const db=opening.result;
+      const tx=db.transaction('settings',files?'readwrite':'readonly');
+      const repo=tx.objectStore('settings');
+      const req=files?repo.put(files,'images'):repo.get('images');
+      tx.oncomplete=()=>{db.close();resolve(req.result);};
+      tx.onabort=()=>{db.close();reject(tx.error);};
+    };
+  });
+}
+const validPhoto=value=>typeof value==='string' && /^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/.test(value) && value.length<6000000;
+async function resizePhoto(file){
+  const bitmap=await createImageBitmap(file);
+  try{
+    const scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));
+    const canvas=el('canvas');
+    canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+    return canvas.toDataURL('image/jpeg',.84);
+  } finally {bitmap.close();}
+}
+let photoLoad=photoRecord().then(stored=>{
+  if(Array.isArray(stored) && stored.length && stored.every(validPhoto)){
+    photos=stored;activePhoto=-2;tick();
+  }
+}).catch(()=>{});
+$('photos').addEventListener('change',async event=>{
+  const input=event.target;
+  const files=Array.from(input.files);
+  if(!files.length)return;
+  input.disabled=true;
+  $('photo-status').textContent='Загружаю фото…';
+  try{
+    await photoLoad;
+    let data;
+    if(files.length===1 && files[0].name.toLowerCase().endsWith('.json')){
+      if(files[0].size>22000000) throw new Error('size');
+      data=JSON.parse(await files[0].text()).photos;
+    } else{
+      if(files.length>12 || files.some(file=>!file.type.startsWith('image/') || file.size>16000000)) throw new Error('size');
+      data=await Promise.all(files.map(resizePhoto));
+    }
+    if(!Array.isArray(data)||!data.length||data.length>12||!data.every(validPhoto)) throw new Error('format');
+    photos=data;activePhoto=-2;tick();
+    await photoRecord(data);
+    $('photo-status').textContent='Фото сохранены в этом браузере.';
+  } catch{
+    $('photo-status').textContent='Хранилище или формат недоступны. Выбери до 12 обычных фото до 16 МБ или файл с подборкой.';
+  } finally {input.value='';input.disabled=false;}
+});
+function getTotals(){
+  const entries=state.meals[selected] || [];
+  return ['kcal','protein'].map(key=>({
+    sum:Math.round(entries.reduce((sum,entry)=>sum+(entry[key] || 0),0)*10)/10,
+    complete:entries.every(entry=>entry[key]!==null),
+    count:entries.filter(entry=>entry[key]!==null).length
+  }));
+}
+function renderFood(){
+  const entries=state.meals[selected] || [];
+  $('food-date').textContent=dateLabel.format(asDate(selected));
+  $('meals').replaceChildren();
+  for(const meal of entries){
+    const li=el('li');
+    const numbers=[meal.kcal===null?'':meal.kcal+' ккал',meal.protein===null?'':meal.protein+' г белка'].filter(Boolean);
+    const info=el('span',null,meal.name+(numbers.length?' · '+numbers.join(', '):''));
+    const remove=el('button',null,'×');
+    remove.type='button';
+    remove.setAttribute('aria-label','Удалить запись '+meal.name);
+    remove.addEventListener('click',()=>{
+      state=read();state.meals[selected]=(state.meals[selected] || []).filter(entry=>entry.id!==meal.id);
+      save();renderFood();
+    });
+    li.append(info,remove);$('meals').append(li);
+  }
+  const totals=getTotals();
+  const labels=['ккал','г белка'];
+  const pieces=['kcal','protein'].map((key,i)=>{
+    const target=state.targets[key], result=totals[i];
+    $('target-'+key).value=target || '';
+    if(!result.count) return '';
+    const remainder=Math.round(Math.max(0,(target || 0)-result.sum)*10)/10;
+    return result.sum+' '+labels[i]+(target && result.complete?' · до ориентира осталось '+remainder+' '+labels[i]:'');
+  }).filter(Boolean);
+  $('meal-summary').textContent=pieces.length?'По заполненным данным — '+pieces.join(' / ')+(totals.some(value=>!value.complete)?'. В части записей нет цифр.':''):entries.length?'Можно добавить ккал и белок по этикетке при вводе.':'Здесь появится список приёмов пищи.';
+}
+function numeric(id){return $(id).value===''?null:$(id).valueAsNumber;}
+$('food-form').addEventListener('submit',event=>{
+  event.preventDefault();const name=$('food-name').value.trim();
+  if(!name)return;
+  state=read();
+  const entries=state.meals[selected] ||= [];
+  entries.push({id:crypto.randomUUID?.() || Date.now()+'-'+entries.length,name,kcal:numeric('food-kcal'),protein:numeric('food-protein')});
+  if(save())event.target.reset();
+  renderFood();
+});
+$('targets-form').addEventListener('submit',event=>{
+  event.preventDefault();state=read();
+  state.targets={kcal:numeric('target-kcal'),protein:numeric('target-protein')};
+  if(save())$('meal-summary').setAttribute('aria-live','polite');
+  renderFood();
+});
+const starter={
+  food:'Подскажи, чем дополнить мой рацион сегодня для постепенного набора мышц. Если не хватает данных о порциях или цели, сначала уточни их.',
+  de:'Проведи со мной короткую практику немецкого. Давай по одному вопросу и исправляй мои ответы.',
+  work:'Помоги скорректировать мой план запуска IZBOR. Предложи один шаг, который я могу проверить сегодня.'
+};
+$('prompts').addEventListener('click',event=>{
+  const button=event.target.closest('[data-prompt]');
+  if(!button)return;
+  promptType=button.dataset.prompt;
+  $('message').value=starter[promptType];$('message').focus();
+});
+$('coach-form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const question=$('message').value.trim();
+  if(!question)return;
+  const subject={food:'body',de:'german',work:'izbor'}[promptType];
+  const tasks=getTasks(selected).filter(task=>subject?task[2]===subject:task[2]!=='personal');
+  let context='\n\nПлан на '+selected+': '+tasks.map(task=>task[1]+' '+task[3]).join('; ')+'.';
+  if(promptType==='food'||(!promptType && /еда|поел|съел|рацион|питани|белок|ккал|калори|съесть/i.test(question))){
+    const entries=state.meals[selected] || [];
+    if(entries.length) context+='\nДневник еды: '+entries.map(meal=>meal.name+(meal.kcal===null?'':', '+meal.kcal+' ккал')+(meal.protein===null?'':', '+meal.protein+' г белка')).join('; ')+'.';
+    const {kcal,protein}=state.targets;
+    if(kcal || protein) context+='\nМой ориентир: '+[kcal?kcal+' ккал':'',protein?protein+' г белка':''].filter(Boolean).join(', ')+'.';
+    context+='\nЦифры для порций без этикетки можно дать только приблизительно. Предложи доступные варианты еды. Не задавай цель по калориям, пока не известны возраст и другие нужные данные.';
+  }
+  const payload=question+context;
+  const opened=window.open('about:blank','_blank');
+  if(opened) opened.opener=null;
+  let copied=false;
+  try{await navigator.clipboard.writeText(payload);copied=true;}
+  catch{$('message').value=payload;$('message').select();}
+  if(opened) opened.location.replace('https://gemini.google.com/app');
+  $('coach-status').replaceChildren(document.createTextNode(copied?'Запрос скопирован. Вставь его в Gemini.':'Запрос выделен в поле. Скопируй его и вставь в Gemini.'));
+  if(!opened){
+    const link=el('a',null,' Открыть Gemini');
+    link.href='https://gemini.google.com/app';link.target='_blank';link.rel='noopener';
+    $('coach-status').append(link);
+  }
+});
+window.addEventListener('storage',event=>{
+  if(event.key===storeKey){state=read();renderProgress();renderFood();renderCalendar();}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+choose(selected,null);
+tick();
+setInterval(tick,1000);
+</script>
+</body></html>
